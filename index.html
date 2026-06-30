@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  index.html  --  launcher for the HW5 Scrabble drag-and-drop assignment
+  Author : Khaled Abdelrahman - khaled_abdelrahman@student.uml.edu
+  Course : UMass Lowell COMP 4610 GUI Programming I -- HW5
+  ============================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HW5 &mdash; A Bit of Scrabble with Drag-and-Drop</title>
+  <link rel="stylesheet" href="css/scrabble.css">
+  <style>
+    /* a few launcher-only tweaks; the game pages use the shared stylesheet */
+    .launch { max-width: 640px; margin: 0 auto; }
+    .launch .choice {
+      display: block; text-decoration: none; color: inherit;
+      border: 1px solid var(--ui-line); border-radius: 12px;
+      padding: 20px 22px; margin-top: 16px; background: var(--ui-bg);
+      transition: transform .08s ease, box-shadow .12s ease;
+    }
+    .launch .choice:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.18); }
+    .launch .choice h2 { margin: 0 0 6px; font-size: 19px; }
+    .launch .choice p  { margin: 0; color: var(--ui-muted); font-size: 14px; line-height: 1.5; }
+    .launch .tag {
+      display: inline-block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; color: #fff;
+    }
+    .tag.req { background: var(--good); }
+    .tag.xc  { background: #6f6450; }
+  </style>
+</head>
+<body>
+  <div class="page launch">
+
+    <header class="masthead panel">
+      <div class="kicker">UMass Lowell &middot; COMP 4610 GUI I &middot; HW5</div>
+      <h1>A Bit of Scrabble with Drag-and-Drop</h1>
+      <div class="sub">Choose a board to play.</div>
+    </header>
+
+    <a class="choice panel" href="singleline.html">
+      <span class="tag req">Required</span>
+      <h2>Single-Line Board &raquo;</h2>
+      <p>One row of 15 squares with all four premium-square types and a center
+         star. This is the required deliverable.</p>
+    </a>
+
+    <a class="choice panel" href="fullboard.html">
+      <span class="tag xc">Extra Credit</span>
+      <h2>Full 15&times;15 Board &raquo;</h2>
+      <p>The complete standard Scrabble board, built from the same engine.
+         Implements the &ldquo;full board lines&rdquo; extra credit.</p>
+    </a>
+
+    <footer class="credits panel">
+      <p><strong>&lt;YOUR NAME&gt;</strong> &middot;
+         <span class="edu">&lt;your-email@students.uml.edu&gt;</span></p>
+      <p>See <code>README.md</code> for design notes, feature status, and citations.</p>
+    </footer>
+
+  </div>
+</body>
+</html>

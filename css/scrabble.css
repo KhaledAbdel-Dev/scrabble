@@ -1,0 +1,289 @@
+/* ============================================================================
+ *  File:    css/scrabble.css
+ *  Project: COMP 4610 GUI I  -  HW5  -  A Bit of Scrabble (Drag-and-Drop)
+ *
+ *  Shared styles for both the single-line and full-board versions.
+ *  Design note: the visual identity is built from the real Scrabble material
+ *  world -- maple-wood tiles with the classic subscript value, a period board
+ *  palette (tan cells, light-blue / dark-blue / pink / red premiums) and a
+ *  wooden rack -- rather than a generic UI theme.
+ * ==========================================================================*/
+
+:root {
+    --sq: 46px;                 /* board square / tile edge length          */
+    --gap: 3px;                 /* space between board squares              */
+
+    --felt:        #14623f;     /* deep board-felt green (page background)  */
+    --felt-dark:   #0d4a2f;
+    --board-frame: #e7e0cd;     /* cream board border                      */
+    --cell:        #d9cdb0;     /* normal (tan) square                      */
+    --cell-line:   #b9ad8e;
+    --dl:          #aed3ea;     /* Double Letter  - light blue             */
+    --tl:          #2f8fc4;     /* Triple Letter  - dark blue              */
+    --dw:          #f2b9b1;     /* Double Word    - pink                   */
+    --tw:          #e3553f;     /* Triple Word    - red                    */
+    --center:      #f2b9b1;     /* center star = Double Word                */
+
+    --wood-top:    #f3d6a4;     /* tile maple gradient                     */
+    --wood-bot:    #d9ad6b;
+    --wood-edge:   #b07f3e;
+    --ink:         #2a2118;     /* engraved-letter brown                   */
+
+    --rack-top:    #d79a55;     /* wooden rack                             */
+    --rack-bot:    #b97b38;
+
+    --ui-bg:       #fbf8f0;
+    --ui-line:     #d8cdb4;
+    --ui-text:     #2a2118;
+    --ui-muted:    #6f6450;
+    --accent:      #c0492f;
+    --good:        #1d7a4d;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at 50% -10%, var(--felt) 0%, var(--felt-dark) 90%);
+    color: var(--ui-text);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); }
+
+/* ----- page frame -------------------------------------------------------- */
+.page { max-width: 1000px; margin: 0 auto; padding: 28px 18px 60px; }
+
+header.masthead { text-align: center; color: #fff; margin-bottom: 22px; }
+header.masthead .kicker {
+    font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; opacity: 0.8;
+}
+header.masthead h1 { margin: 6px 0 4px; font-size: 30px; letter-spacing: 0.02em; }
+header.masthead .sub { opacity: 0.85; font-size: 14px; }
+header.masthead .switch { margin-top: 12px; font-size: 13px; }
+header.masthead .switch a { color: #ffe; text-decoration: underline; }
+
+/* ----- generic panel ----------------------------------------------------- */
+.panel {
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-line);
+    border-radius: 12px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+    padding: 16px 18px;
+    margin: 0 auto 18px;
+}
+
+/* ----- scoreboard -------------------------------------------------------- */
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    align-items: center;
+}
+.stat { text-align: center; }
+.stat .num { font-size: 28px; font-weight: 700; line-height: 1; color: var(--ink); }
+.stat .lbl {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--ui-muted); margin-top: 4px;
+}
+.stat .word {
+    font-size: 24px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--accent); min-height: 28px;
+}
+#breakdown {
+    grid-column: 1 / -1; text-align: center; font-size: 13px;
+    color: var(--ui-muted); min-height: 18px; font-variant-numeric: tabular-nums;
+}
+
+/* ----- board ------------------------------------------------------------- */
+.board-wrap {
+    overflow-x: auto;
+    padding: 16px;
+    background: linear-gradient(180deg, var(--board-frame), #ded6c0);
+    border: 6px solid var(--felt-dark);
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 2px #cabf9f, 0 10px 26px rgba(0, 0, 0, 0.3);
+    margin: 0 auto 18px;
+    width: max-content;
+    max-width: 100%;
+}
+.board { display: grid; gap: var(--gap); margin: 0 auto; }
+.square {
+    position: relative;
+    width: var(--sq); height: var(--sq);
+    background: var(--cell);
+    border: 1px solid var(--cell-line);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    user-select: none;
+}
+.sq-label {
+    font-size: 8px; font-weight: 700; line-height: 1.05; text-align: center;
+    letter-spacing: 0.02em; color: rgba(0, 0, 0, 0.55); pointer-events: none;
+}
+.sq-dl     { background: var(--dl); }
+.sq-tl     { background: var(--tl); }
+.sq-tl .sq-label { color: #fff; }
+.sq-dw     { background: var(--dw); }
+.sq-tw     { background: var(--tw); }
+.sq-tw .sq-label { color: #fff; }
+.sq-center { background: var(--center); }
+.sq-center .sq-label { font-size: 20px; color: var(--accent); }
+
+.square-hover { outline: 3px solid var(--good); outline-offset: -3px; }
+
+/* ----- tiles ------------------------------------------------------------- */
+.tile {
+    width: var(--sq); height: var(--sq);
+    border-radius: 6px;
+    background: linear-gradient(160deg, var(--wood-top), var(--wood-bot));
+    border: 1px solid var(--wood-edge);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 3px rgba(0, 0, 0, 0.35);
+    color: var(--ink);
+    cursor: grab; user-select: none; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    touch-action: none;
+}
+.tile .tile-letter {
+    font-size: calc(var(--sq) * 0.5); font-weight: 800; line-height: 1;
+    font-family: Georgia, "Times New Roman", serif;
+}
+.tile .tile-value {
+    position: absolute; right: 3px; bottom: 1px;
+    font-size: calc(var(--sq) * 0.24); font-weight: 700; font-family: Georgia, serif;
+}
+.tile.assigned-blank .tile-letter { color: var(--accent); }
+.tile.assigned-blank::before {       /* small dot marks a played blank */
+    content: ""; position: absolute; top: 3px; left: 3px;
+    width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: 0.7;
+}
+.tile.dragging { cursor: grabbing; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45); }
+
+/* placed tiles sit perfectly inside their square and can no longer move */
+.tile.placed { position: absolute !important; top: 0 !important; left: 0 !important; cursor: default; }
+/* keep locked (disabled) tiles fully visible instead of greyed out */
+.tile.ui-draggable-disabled { opacity: 1; }
+
+/* invalid-drop shake */
+.tile.reject { animation: shake 0.32s ease; }
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25%      { transform: translateX(-5px); }
+    75%      { transform: translateX(5px); }
+}
+
+/* ----- rack -------------------------------------------------------------- */
+.rack-wrap { text-align: center; margin-bottom: 18px; }
+.rack-label {
+    color: #fff; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
+    margin-bottom: 8px; opacity: 0.85;
+}
+.rack {
+    display: inline-flex; gap: 8px; align-items: center;
+    min-height: calc(var(--sq) + 26px);
+    padding: 14px 18px 16px;
+    background: linear-gradient(180deg, var(--rack-top), var(--rack-bot));
+    border: 1px solid #95641f;
+    border-radius: 10px 10px 14px 14px;
+    box-shadow: inset 0 6px 10px rgba(255, 255, 255, 0.25),
+                inset 0 -10px 14px rgba(0, 0, 0, 0.28),
+                0 10px 20px rgba(0, 0, 0, 0.3);
+}
+.rack .tile { box-shadow: inset 0 1px 0 rgba(255,255,255,0.55), 0 3px 4px rgba(0,0,0,0.4); }
+
+/* ----- controls ---------------------------------------------------------- */
+.controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    justify-content: center; margin-bottom: 14px;
+}
+.btn {
+    font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.18); cursor: pointer; color: #fff;
+    background: var(--accent); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    transition: transform 0.06s ease, filter 0.12s ease;
+}
+.btn:hover { filter: brightness(1.06); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.btn-primary   { background: var(--good); }
+.btn-secondary { background: #6f6450; }
+.btn-ghost     { background: #8a7c61; }
+
+.toggle {
+    display: inline-flex; align-items: center; gap: 7px; color: #fff; font-size: 13px;
+    background: rgba(0, 0, 0, 0.22); padding: 9px 14px; border-radius: 8px;
+}
+.toggle input { width: 16px; height: 16px; }
+
+/* ----- status line ------------------------------------------------------- */
+.status {
+    text-align: center; min-height: 22px; margin: 0 auto 18px;
+    font-size: 14px; color: #fff; font-weight: 600;
+}
+.status.error { color: #ffd2c8; }
+
+/* ----- legend ------------------------------------------------------------ */
+.legend { display: flex; flex-wrap: wrap; gap: 14px 22px; justify-content: center; }
+.legend .item { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+.legend .swatch {
+    width: 22px; height: 22px; border-radius: 4px; border: 1px solid var(--cell-line);
+    display: inline-block;
+}
+.legend .swatch.s-dl { background: var(--dl); }
+.legend .swatch.s-tl { background: var(--tl); }
+.legend .swatch.s-dw { background: var(--dw); }
+.legend .swatch.s-tw { background: var(--tw); }
+
+/* ----- words table ------------------------------------------------------- */
+.words h3 { margin: 0 0 10px; font-size: 16px; }
+.words table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.words th, .words td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--ui-line); }
+.words th { color: var(--ui-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+.words td.score, .words th.score { text-align: right; font-variant-numeric: tabular-nums; }
+.words .empty td { color: var(--ui-muted); text-align: center; padding: 14px; }
+
+/* ----- help -------------------------------------------------------------- */
+.help h3 { margin: 0 0 8px; font-size: 16px; }
+.help ol { margin: 0; padding-left: 20px; }
+.help li { margin-bottom: 5px; font-size: 14px; line-height: 1.4; }
+
+footer.credits {
+    text-align: center; color: rgba(255, 255, 255, 0.75);
+    font-size: 12px; margin-top: 10px; line-height: 1.6;
+}
+
+/* ----- blank-tile chooser modal ----------------------------------------- */
+.modal-overlay {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
+    display: flex; align-items: center; justify-content: center; z-index: 5000;
+}
+.modal-box {
+    background: var(--ui-bg); border-radius: 14px; padding: 22px;
+    width: min(360px, 92vw); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); text-align: center;
+}
+.modal-box h3 { margin: 0 0 14px; font-size: 17px; }
+.letter-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 14px; }
+.letter-btn {
+    font: inherit; font-weight: 700; padding: 8px 0; border-radius: 6px;
+    border: 1px solid var(--wood-edge);
+    background: linear-gradient(160deg, var(--wood-top), var(--wood-bot));
+    color: var(--ink); cursor: pointer;
+}
+.letter-btn:hover { filter: brightness(1.05); }
+
+/* ----- per-mode sizing & responsiveness ---------------------------------- */
+body.mode-full { --sq: 38px; --gap: 2px; }
+body.mode-full .tile .tile-letter { font-size: 18px; }
+
+@media (max-width: 560px) {
+    :root { --sq: 40px; }
+    body.mode-full { --sq: 30px; }
+    header.masthead h1 { font-size: 23px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tile.reject { animation: none; }
+    .btn { transition: none; }
+}

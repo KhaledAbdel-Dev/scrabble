@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  fullboard.html  --  A Bit of Scrabble with Drag-and-Drop (EXTRA-CREDIT version)
+  Course : UMass Lowell COMP 4610 GUI Programming I -- HW5
+  ----------------------------------------------------------------------------
+  The extra-credit full 15x15 board. Built programmatically with the standard
+  Scrabble premium-square layout. It reuses the SAME engine (js/scrabble.js) as
+  the required single-line board in singleline.html; only the layout array
+  differs. NOTE: the single-line board is the required deliverable and is also submitted.
+  ============================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scrabble Drag-and-Drop &mdash; Full Board</title>
+
+  <!-- jQuery UI theme (local copy, runs fully offline) -->
+  <link rel="stylesheet" href="lib/jquery-ui.min.css">
+  <!-- game styling -->
+  <link rel="stylesheet" href="css/scrabble.css">
+</head>
+
+<body class="mode-full">
+  <div class="page">
+
+    <header class="masthead panel">
+      <div class="kicker">UMass Lowell &middot; COMP 4610 GUI I &middot; HW5</div>
+      <h1>A Bit of Scrabble</h1>
+      <div class="sub">Drag tiles from your rack onto the board to build a word.</div>
+      <div class="switch">
+        Full 15&times;15 board (extra credit) &middot;
+        <a href="singleline.html">Switch to the single-line board (required) &raquo;</a>
+      </div>
+    </header>
+
+    <!-- scoreboard -->
+    <section class="panel scoreboard" aria-label="Scoreboard">
+      <div class="stat">
+        <div class="num" id="total-score">0</div>
+        <div class="lbl">Total Score</div>
+      </div>
+      <div class="stat">
+        <div class="num" id="bag-count">100</div>
+        <div class="lbl">Tiles Left in Bag</div>
+      </div>
+      <div class="stat">
+        <div class="word" id="current-word">&nbsp;</div>
+        <div class="lbl">Current Word &middot; <span id="current-score">0</span> pts</div>
+      </div>
+      <div id="breakdown">&nbsp;</div>
+    </section>
+
+    <!-- the board -->
+    <section class="board-wrap panel">
+      <div class="board" id="board" role="grid" aria-label="Scrabble board"></div>
+    </section>
+
+    <!-- the rack -->
+    <section class="rack-wrap panel">
+      <div class="rack-label">Your Rack</div>
+      <div class="rack" id="rack" aria-label="Your tile rack"></div>
+    </section>
+
+    <!-- controls -->
+    <section class="controls panel">
+      <button class="btn btn-primary"   id="btn-submit">Submit Word</button>
+      <button class="btn btn-secondary" id="btn-recall">Recall Tiles</button>
+      <button class="btn btn-ghost"      id="btn-deal">Deal New Hand</button>
+      <button class="btn btn-ghost"      id="btn-new">New Game</button>
+      <label class="toggle">
+        <input type="checkbox" id="chk-validate">
+        Validate words against a dictionary
+      </label>
+    </section>
+
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+
+    <!-- premium-square legend -->
+    <section class="legend panel" aria-label="Premium square legend">
+      <span class="item"><span class="swatch s-dl"></span> Double Letter (DL)</span>
+      <span class="item"><span class="swatch s-tl"></span> Triple Letter (TL)</span>
+      <span class="item"><span class="swatch s-dw"></span> Double Word (DW)</span>
+      <span class="item"><span class="swatch s-tw"></span> Triple Word (TW)</span>
+      <span class="item">&#9733; Center (counts as Double Word)</span>
+    </section>
+
+    <!-- words played this game -->
+    <section class="words panel">
+      <h3>Words Played This Game</h3>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Word</th><th class="score">Score</th></tr>
+        </thead>
+        <tbody id="words-body"></tbody>
+      </table>
+    </section>
+
+    <!-- instructions -->
+    <section class="help panel">
+      <h3>How to Play</h3>
+      <ol>
+        <li>You are dealt 7 random tiles. Drag a tile from the rack onto any board square.</li>
+        <li>The first tile may go anywhere; each later tile must touch one already placed (no gaps).</li>
+        <li>A tile dropped off the board snaps back; once placed, a tile locks in place.</li>
+        <li>Premium squares boost the score: DL/TL multiply a letter, DW/TW (and the center) multiply the whole word.</li>
+        <li>A blank tile is worth 0 points &mdash; when you place it, pick the letter it represents.</li>
+        <li>Press <strong>Submit Word</strong> to bank the score. The board clears and your rack refills to 7.</li>
+        <li>Keep playing word after word; your total carries over until the bag runs out or you start a New Game.</li>
+        <li><strong>Recall Tiles</strong> pulls your placed tiles back; <strong>Deal New Hand</strong> swaps your rack for a fresh 7.</li>
+      </ol>
+    </section>
+
+    <footer class="credits panel">
+      <p><strong>&lt;YOUR NAME&gt;</strong> &middot;
+         <span class="edu">&lt;your-email@students.uml.edu&gt;</span></p>
+      <p>COMP 4610 GUI Programming I &middot; Homework 5 &middot; See <code>README.md</code> for design notes and citations.</p>
+    </footer>
+
+  </div><!-- /.page -->
+
+  <!-- libraries (local, offline) -->
+  <script src="lib/jquery.min.js"></script>
+  <script src="lib/jquery-ui.min.js"></script>
+
+  <!-- game code -->
+  <script src="js/pieces.js"></script>
+  <script src="js/dictionary.js"></script>
+  <script src="js/scrabble.js"></script>
+
+  <!-- boot the EXTRA-CREDIT full 15x15 board -->
+  <script>
+    jQuery(function () {
+      Scrabble.init({ layout: Scrabble.buildFullBoardLayout() });
+    });
+  </script>
+</body>
+</html>
