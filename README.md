@@ -5,6 +5,8 @@
 **Course:** UMass Lowell COMP 4610 &mdash; GUI Programming I
 **Assignment:** Homework 5
 **Repository:** &lt;https://github.com/KhaledAbdel-Dev/scrabble&gt; 
+**Live Page:** https://khaledabdel-dev.github.io/scrabble/
+
 
 ---
 
